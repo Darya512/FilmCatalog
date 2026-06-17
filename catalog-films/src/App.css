@@ -1,0 +1,275 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0b0e14;
+  box-sizing: border-box;
+}
+
+.app-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.moviesGrid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.moviesCard {
+  background-color: #1a1f2c;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.moviesCard:hover {
+  transition: 0.3s;
+  transform: translateY(-5px);
+}
+
+.moviesCard img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.site-header {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #111622;
+  padding: 20px 40px;
+}
+
+.input {
+  background-color: #1a1f2c;
+  color: white;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 15px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.input:focus {
+  border-color: #8951FF
+}
+
+.site-footer {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: #111622;
+  color: #94a3b8;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.site-header button {
+  background: #8951FF;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(137, 81, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.site-header button:hover {
+  background: #703be3;
+  box-shadow: 0 4px 20px rgba(137, 81, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.site-header button:active {
+  transform: translateY(1px);
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.status-message {
+  color: #ffffff;
+  font-size: 18px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.status-message.error {
+  color: #ef4444;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #1a1f2c 25%,
+    #283044 50%,
+    #1a1f2c 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite linear;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-card {
+  background-color: #1a1f2c;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 410px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-img {
+  width: 100%;
+  height: 320px;
+}
+
+.skeleton-title {
+  height: 20px;
+  width: 70%;
+  margin: 12px 12px 0 12px;
+  border-radius: 4px;
+}
+
+.skeleton-text {
+  height: 16px;
+  width: 30%;
+  margin: 0 12px 12px 12px;
+  border-radius: 4px;
+}
+
+.moviesCard-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.moviesCard-link:hover,
+.moviesCard-link:focus,
+.moviesCard-link:active {
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden; 
+  }
+
+  .site-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .search-form {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+  }
+
+  .input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .site-header button {
+    flex-shrink: 0;
+    padding: 10px 16px;
+  }
+
+  .main-content {
+    padding: 20px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .moviesGrid {
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .moviesCard img {
+    height: 220px;
+  }
+
+  .skeleton-card {
+    height: 300px;
+  }
+
+  .skeleton-img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header {
+    padding: 15px 10px;
+  }
+
+  .search-form {
+    gap: 6px;
+  }
+
+  .site-header button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .moviesGrid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+  }
+
+  .moviesCard img, .skeleton-img {
+    height: 190px;
+  }
+}
